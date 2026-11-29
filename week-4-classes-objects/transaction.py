@@ -1,10 +1,33 @@
+from dataclasses import dataclass
+
+@dataclass
 class Transaction:
-    def __init__(self, category, amount):
-        self.category = category
-        self.amount = amount
+    category: str
+    amount: float
 
-t1 = Transaction("food",20)
-t2 = Transaction("travel", 150)
+    def __post_init__(self):
+        self.amount = float(self.amount)
+        if self.amount < 0:
+            raise ValueError(f"amount cannot be negative: {self.amount}")
 
-print(t1.category)
-print(t2.amount)
+    def is_large(self, threshold=100):
+        return self.amount > threshold
+
+if __name__ == "__main__":
+
+    transactions = [
+    
+    Transaction("food", 20),
+    Transaction("travel", 150),
+    Transaction("food", 35),
+    Transaction("bills", 90),
+    Transaction("rent", 500),
+    ]
+
+    large = [t for t in transactions if t.is_large()]
+    print(large)
+
+    try:
+        bad = Transaction("food", -20)
+    except ValueError as e:
+        print(f"Rejected: {e}")
