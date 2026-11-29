@@ -66,10 +66,15 @@ print(summarize_transaction(transactions))
 
 ## word_frequency
 
-def word_frequency(words):
-    return {word:len(word) for word in words}
+def word_frequency(text):
+    words = text.lower().split()
+    word_count = {}
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    return word_count
 
 
-
-words = ["data", "python", "sql", "pandas"]
-print(word_frequency(words))
+print(word_frequency("The cat sat on the mat the cat was happy"))
