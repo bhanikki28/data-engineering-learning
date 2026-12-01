@@ -31,3 +31,4 @@ if __name__ == "__main__":
         bad = Transaction("food", -20)
     except ValueError as e:
         print(f"Rejected: {e}")
+        
