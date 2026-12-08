@@ -9,3 +9,9 @@ source .venv/bin/activate
 
     Command + Shift + P -> Shell Commmand, install code
     Choose Interpreter to Python
+
+## Pandas Notes
+
+    - Import ( import pandas as pd )
+    - to convert dictionary to dataframe
+        pd.DataFrame(data)
