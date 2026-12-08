@@ -18,3 +18,9 @@ source .venv/bin/activate
 
     - Adding a new column to dataframe
         - txns['signed_amount'] = np.where(txns['type']=='debit' , -txns['amount'], txns['amount'])
+
+## Machine Learning Libraries
+
+    pip install scikit-learn matplotlib ( pandas and numpy already installed )
+    pip install seaborn
+    pip freeze > requirements.txt
