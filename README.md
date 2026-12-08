@@ -15,3 +15,6 @@ source .venv/bin/activate
     - Import ( import pandas as pd )
     - to convert dictionary to dataframe
         pd.DataFrame(data)
+
+    - Adding a new column to dataframe
+        - txns['signed_amount'] = np.where(txns['type']=='debit' , -txns['amount'], txns['amount'])
