@@ -3,6 +3,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.metrics import recall_score, precision_score
+
 
 # --- Preparation (same as Step 3) ---
 df = pd.read_csv("bank_customers.csv")
@@ -33,7 +35,6 @@ weights = pd.Series(model.coef_[0], index=X.columns).sort_values()
 print("\nLearned weights:")
 print(weights.round(2))
 
-from sklearn.metrics import recall_score, precision_score
 
 probs = model.predict_proba(X_test_scaled)[:, 1]   # probability of default for each customer
 
