@@ -35,3 +35,7 @@ Number Meaning Everyday example
 0 No link at all Shoe size vs. credit score
 −0.3 One up → other tends to go down Exercise ↑ → resting heart rate ↓
 −1 Perfect opposite Fuel used ↑ → fuel left in tank ↓
+
+## Accessor Methods
+
+.str is a doorway (pandas calls it an accessor) that says "apply this string method to every row, one by one".
